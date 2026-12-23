@@ -1,6 +1,6 @@
 
 .hero {
-  min-height: 620px;
+ min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
   padding: 70px 7%;
@@ -92,23 +92,100 @@
 @media (max-width: 768px) {
   .hero {
     min-height: auto;
-    padding: 60px 7%;
+    padding: 50px 7%;
   }
 
   .hero-layout {
-    grid-template-columns: 1fr;
-    gap: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* جعل محتويات النص عناصر مستقلة داخل الترتيب */
+  .hero-content {
+    display: contents;
   }
 
   .hero-content h1 {
-    font-size: 34px;
+    font-size: 30px;
+    line-height: 1.5;
+    margin-bottom: 5px;
   }
 
   .hero-description {
     font-size: 15px;
+    margin-bottom:0;
+  
+  }
+
+  /* الصورة تأتي بعد الوصف */
+  .hero-visual {
+    order: 1;
+    width: 100%;
+  }
+
+  /* الأزرار تأتي بعد الصورة */
+  .hero-actions {
+    order: 2;
+    flex-wrap: wrap;
+    width: 100%;
+
+  }
+}
+
+/* center responsive   */
+/* @media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 45px 6%;
+  }
+
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .hero-content {
+    display: contents;
+  }
+
+  .hero-subtitle {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .hero-content h1 {
+    width: 100%;
+    font-size: 30px;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0 0 15px;
+  }
+
+  .hero-description {
+    width: 100%;
+    max-width: 500px;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+    margin: 0;
+  }
+
+  .hero-visual {
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
   }
 
   .hero-actions {
+    order: 2;
+    width: 100%;
+    justify-content: center;
     flex-wrap: wrap;
+    margin-top: 0;
   }
-}
+} */
