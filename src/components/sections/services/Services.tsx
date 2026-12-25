@@ -1,9 +1,9 @@
 import "./Services.css";
 import ServiceCard from "./ServiceCard";
-import image1 from "./../../../assets/images/services/1.jpeg";
-import image2 from "./../../../assets/images/services/2.jpeg";
-import image3 from "./../../../assets/images/services/3.jpeg";
-import image4 from "./../../../assets/images/services/4.jpeg";
+import image1 from "/../../../assets/images/Services/1.jpeg";
+import image2 from "/../../../assets/images/Services/2.jpeg";
+import image3 from "/../../../assets/images/Services/3.jpeg";
+import image4 from "/../../../assets/images/Services/4.jpeg";
 const services = [
   {
     number: "01",
