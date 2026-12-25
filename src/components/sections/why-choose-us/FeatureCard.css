@@ -1,0 +1,129 @@
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #d3ccc3c2;
+  border-radius: 12px;
+  padding: 30px 25px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  box-shadow: 0 8px 25px rgba(20, 47, 67, 0.08);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Gold Top Line */
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 65px;
+  height: 3px;
+
+  background: #c6a15b;
+  border-radius: 0 0 4px 4px;
+
+  transition: width 0.35s ease;
+}
+
+.feature-card:hover::before {
+  width: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(198, 161, 91, 0.65);
+  box-shadow: 0 16px 35px rgba(20, 47, 67, 0.14);
+}
+
+/* Number */
+
+.feature-number {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f6f5f1;
+  color: #142f43;
+
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: all 0.35s ease;
+}
+
+.feature-card:hover .feature-number {
+  background: #142f43;
+  color: #c6a15b;
+}
+
+/* Content */
+
+.feature-card-content h3 {
+  color: #142f43;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.feature-card-content p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* Small Decoration */
+
+.feature-card-content::after {
+  content: '';
+  display: block;
+
+  width: 30px;
+  height: 2px;
+
+  background: #c6a15b;
+  opacity: 0.7;
+
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .feature-card {
+    border-radius: 14px;
+    padding: 28px 22px;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 7px 22px rgba(20, 47, 67, 0.09);
+  }
+
+  .feature-card-content h3 {
+    font-size: 19px;
+  }
+
+  .feature-card-content p {
+    max-width: 400px;
+  }
+
+  .feature-card-content::after {
+    margin: 20px auto 0;
+  }
+}
