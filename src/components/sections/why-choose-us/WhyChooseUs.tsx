@@ -49,7 +49,6 @@ function WhyChooseUs() {
         <span>WHY AL MAWED PLUS</span>
 
         <h2>لماذا الموعد بلس؟</h2>
-
         <p>
           نهتم بتقديم تجربة أكثر سهولة ووضوحًا
           في كل خطوة.
