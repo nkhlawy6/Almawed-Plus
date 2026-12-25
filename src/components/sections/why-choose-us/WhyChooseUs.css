@@ -68,7 +68,17 @@ background: black;
   .why-header h2 {
     font-size: 29px;
   }
+.why-header h2::after {
+  content: '';
+  position: absolute;
+  right: 150px;
+  bottom: -3px;
 
+  width:200px;
+  height: 2px;
+background: black;
+  background-size: 100% 100%;
+}
   .why-header p {
     font-size: 14px;
   }

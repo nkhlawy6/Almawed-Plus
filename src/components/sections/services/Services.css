@@ -66,6 +66,17 @@ background: black;
   .services-header h2 {
     font-size: 29px;
   }
+  .services-header h2::after {
+  content: '';
+  position: absolute;
+  right: 190px;
+  bottom: -3px;
+
+  width:130px;
+  height: 2px;
+background: black;
+  background-size: 100% 100%;
+}
 
   .services-header p {
     font-size: 14px;

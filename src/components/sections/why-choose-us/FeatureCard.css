@@ -92,18 +92,6 @@
   line-height: 1.9;
   margin: 0;
 }
-.feature-card h3::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 4px;
-
-  width: 80px;
-  height: 5px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8'%3E%3Cpath d='M0 4 Q12 -2 25 4 T50 4 T75 4 T100 4' fill='none' stroke='%23C6A15B' stroke-width='3'/%3E%3C/svg%3E") no-repeat center;
-
-  background-size: 100% 100%;
-}
 
 /* Small Decoration */
 
@@ -131,7 +119,12 @@
 
   .feature-card-content h3 {
     font-size: 19px;
+    margin: auto;
+ 
+
   }
+
+
 
   .feature-card-content p {
     max-width: 400px;
