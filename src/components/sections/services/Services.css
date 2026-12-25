@@ -22,8 +22,19 @@
   font-size: 36px;
   margin: 15px 0;
   font-weight: 700;
+  position: relative;
 }
+.services-header h2::after {
+  content: '';
+  position: absolute;
+  right: 250px;
+  bottom: -3px;
 
+  width:150px;
+  height: 2px;
+background: black;
+  background-size: 100% 100%;
+}
 .services-header p {
   color: #64748b;
   font-size: 16px;
