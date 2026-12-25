@@ -24,17 +24,7 @@
   font-weight: 700;
   position: relative;
 }
-.services-header h2::after {
-  content: '';
-  position: absolute;
-  right: 250px;
-  bottom: -3px;
 
-  width:150px;
-  height: 2px;
-background: black;
-  background-size: 100% 100%;
-}
 .services-header p {
   color: #64748b;
   font-size: 16px;
@@ -54,7 +44,7 @@ background: black;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .services {
     padding: 70px 6%;
   }
@@ -66,17 +56,7 @@ background: black;
   .services-header h2 {
     font-size: 29px;
   }
-  .services-header h2::after {
-  content: '';
-  position: absolute;
-  right: 190px;
-  bottom: -3px;
 
-  width:130px;
-  height: 2px;
-background: black;
-  background-size: 100% 100%;
-}
 
   .services-header p {
     font-size: 14px;
