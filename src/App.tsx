@@ -5,6 +5,7 @@ import Services from "./components/sections/services/Services";
 import WhyChooseUs from './components/sections/why-choose-us/WhyChooseUs'
 import Contact from './components/sections/contact/Contact'
 import TrustedCompanies from './components/sections/trusted-companies/TrustedCompanies'
+import Footer from './components/layout/footer/Footer'
 function App() {
   return (
     <div className="website" dir="rtl">
@@ -17,6 +18,7 @@ function App() {
         <Contact />
         <TrustedCompanies />
       </main>
+      <Footer />
     </div>
   );
 }
