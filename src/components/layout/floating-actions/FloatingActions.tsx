@@ -1,6 +1,8 @@
 
 import { MessageCircle, MapPin, ArrowUp } from 'lucide-react'
 import './FloatingActions.css'
+import { useEffect, useState } from 'react'
+
 
 function FloatingActions() {
   const scrollToTop = () => {
@@ -9,7 +11,27 @@ function FloatingActions() {
       behavior: 'smooth',
     })
   }
+const [showBackToTop, setShowBackToTop] = useState(false)
 
+useEffect(() => {
+  const handleScroll = () => {
+    const hero = document.querySelector('.hero')
+
+    if (hero) {
+      const heroBottom = hero.getBoundingClientRect().bottom
+
+      setShowBackToTop(heroBottom <= 0)
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll)
+
+  handleScroll()
+
+  return () => {
+    window.removeEventListener('scroll', handleScroll)
+  }
+}, [])
   return (
     <div className="floating-actions">
 
@@ -36,14 +58,16 @@ function FloatingActions() {
       </a>
 
       {/* Back To Top */}
-      <button
-        type="button"
-        onClick={scrollToTop}
-        className="floating-action back-to-top"
-        aria-label="العودة إلى أعلى الصفحة"
-      >
-        <ArrowUp />
-      </button>
+     {showBackToTop && (
+  <button
+    type="button"
+    onClick={scrollToTop}
+    className="floating-action back-to-top"
+    aria-label="العودة إلى أعلى الصفحة"
+  >
+    <ArrowUp />
+  </button>
+)}
 
     </div>
   )
