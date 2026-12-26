@@ -6,6 +6,7 @@ import WhyChooseUs from './components/sections/why-choose-us/WhyChooseUs'
 import Contact from './components/sections/contact/Contact'
 import TrustedCompanies from './components/sections/trusted-companies/TrustedCompanies'
 import Footer from './components/layout/footer/Footer'
+import FloatingActions from './components/layout/floating-actions/FloatingActions'
 function App() {
   return (
     <div className="website" dir="rtl">
@@ -19,6 +20,7 @@ function App() {
         <TrustedCompanies />
       </main>
       <Footer />
+      <FloatingActions />
     </div>
   );
 }

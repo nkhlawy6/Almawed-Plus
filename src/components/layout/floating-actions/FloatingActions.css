@@ -1,0 +1,90 @@
+
+.floating-actions {
+  position: fixed;
+  right: 25px;
+  bottom: 30px;
+  z-index: 999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Shared Button Style */
+.floating-action {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.floating-action svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* WhatsApp */
+.whatsapp {
+  background: #25D366;
+}
+
+.whatsapp:hover {
+  background: #1DA851;
+  transform: translateY(-4px);
+}
+
+/* Location */
+.location {
+  background: #C6A15B;
+}
+
+.location:hover {
+  background: #AD8745;
+  transform: translateY(-4px);
+}
+
+/* Back To Top */
+.back-to-top {
+  background: #142F43;
+}
+
+.back-to-top:hover {
+  background: #1E4965;
+  transform: translateY(-4px);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .floating-actions {
+    right: 15px;
+    bottom: 20px;
+    gap: 10px;
+  }
+
+  .floating-action {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+  }
+
+  .floating-action svg {
+    width: 20px;
+    height: 20px;
+  }
+}

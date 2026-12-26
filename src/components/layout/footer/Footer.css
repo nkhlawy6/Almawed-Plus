@@ -224,3 +224,80 @@
     font-size: 12px;
   }
 }
+
+
+
+/* another responsive version for smaller screens */
+/* @media (max-width: 600px) { */
+  /* .footer {
+    padding: 40px 16px 0;
+  } */
+
+  /* .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-bottom: 30px;
+  } */
+
+  /* Glass Boxes */
+  /* .footer-container > div {
+    min-width: 0;
+    text-align: center;
+    padding: 20px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  } */
+
+  /* .footer-logo {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  } */
+
+  /* .footer-logo h2 {
+    font-size: 17px;
+  }
+
+  .footer-logo span {
+    width: 35px;
+    height: 35px;
+    font-size: 19px;
+  } */
+/* 
+  .footer-about p {
+    font-size: 12px;
+    line-height: 1.9;
+    margin: auto;
+  }
+
+  .footer-container h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .footer-container ul {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-container li,
+  .footer-container li a {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-container h3::after {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .footer-bottom {
+    padding: 18px 0;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+  } */
+}
