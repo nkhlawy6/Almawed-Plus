@@ -138,7 +138,7 @@ function TrustedCompanies() {
 
         <button
           type="button"
-          onClick={previousPage}
+          onClick={nextPage}
           aria-label="الشركات السابقة"
         >
           →
@@ -150,7 +150,7 @@ function TrustedCompanies() {
 
         <button
           type="button"
-          onClick={nextPage}
+          onClick={previousPage}
           aria-label="الشركات التالية"
         >
           ←
