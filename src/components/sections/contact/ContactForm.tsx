@@ -1,24 +1,41 @@
+
 import "./ContactForm.css";
 import { supabase } from "../../../lib/supabase";
+import toast from "react-hot-toast";
 
 function ContactForm() {
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
-    console.log("handleSubmit fired");
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
+    // الاحتفاظ بمرجع الفورم لاستخدامه بعد انتهاء الإرسال
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
-    const { error } = await supabase.from("service_requests").insert({
-      customer_name: formData.get("name") as string,
-      customer_phone: formData.get("phone") as string,
-      service_type: formData.get("service") as string,
-      description: (formData.get("message") as string) || null,
-    });
+    try {
+      const { error } = await supabase
+        .from("service_requests")
+        .insert({
+          customer_name: formData.get("name") as string,
+          customer_phone: formData.get("phone") as string,
+          service_type: formData.get("service") as string,
+          description: (formData.get("message") as string) || null,
+        });
 
-    if (error) {
-      console.error("Supabase Error:", error);
-    } else {
-      console.log("تم إرسال الطلب");
+      if (error) {
+        toast.error("نتأسف لم نتمكن استلام طلبك، حاول مرة أخرى.");
+        console.error("Supabase Error:", error);
+        return;
+      }
+
+      // رسالة نجاح الإرسال
+      toast.success("تم استلام طلبك بنجاح، سنتواصل معك قريبًا نحن نعمل علي مدار 24 ساعة من اجلكم.");
+
+      // مسح الحقول بعد نجاح الإرسال
+      form.reset();
+
+    } catch (error) {
+      console.error("Submission Error:", error);
+      toast.error("حدث خطأ أثناء الإرسال، حاول مرة أخرى.");
     }
   };
 
@@ -71,13 +88,9 @@ function ContactForm() {
         />
       </div>
 
-      <button
-        type="submit"
-        className="contact-submit"
-        onClick={() => console.log("Button clicked")}
-      >
+      <button type="submit" className="contact-submit">
         إرسال الطلب
-        <span></span>
+        <span>←</span>
       </button>
     </form>
   );
