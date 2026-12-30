@@ -7,6 +7,7 @@ import Contact from "./components/sections/contact/Contact";
 import TrustedCompanies from "./components/sections/trusted-companies/TrustedCompanies";
 import Footer from "./components/layout/footer/Footer";
 import FloatingActions from "./components/layout/floating-actions/FloatingActions";
+import AnnouncementBar from "./components/layout/announcement-bar/AnnouncementBar";
 import { useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
 
@@ -27,6 +28,7 @@ function App() {
   return (
     <div className="website" dir="rtl">
       <Header />
+      <AnnouncementBar />
       <main>
         {/* Page sections will be added here */}
         <Hero />

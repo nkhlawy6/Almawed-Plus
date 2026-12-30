@@ -21,7 +21,7 @@ function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a href="#request" className="hero-primary-btn">
+            <a href="#contact" className="hero-primary-btn">
               اطلب خدمتك الآن
             </a>
 

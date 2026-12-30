@@ -40,7 +40,7 @@ function Header() {
         <a href="#contact" onClick={closeMenu}>تواصل معنا</a>
       </nav>
 
-      <a href="#request" className="header-button" onClick={closeMenu}>
+      <a href="#contact" className="header-button" onClick={closeMenu}>
         اطلب خدمتك
       </a>
     </header>
