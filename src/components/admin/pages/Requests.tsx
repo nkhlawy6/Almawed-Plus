@@ -237,12 +237,45 @@ function Requests() {
 
               <div>
                 <strong>رقم الهاتف:</strong>
-                <span>{selectedRequest.customer_phone}</span>
-              </div>
 
+                {isEditing ? (
+                  <input
+                    type="tel"
+                    value={editForm.customer_phone}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        customer_phone: e.target.value,
+                      })
+                    }
+                  />
+                ) : (
+                  <span>{selectedRequest.customer_phone}</span>
+                )}
+              </div>
               <div>
                 <strong>نوع الخدمة:</strong>
-                <span>{getServiceName(selectedRequest.service_type)}</span>
+
+                {isEditing ? (
+                  <select
+                    value={editForm.service_type}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        service_type: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="customs-clearance">التخليص الجمركي</option>
+                    <option value="bill-payments">سداد الفواتير</option>
+                    <option value="car-insurance">تأمين السيارات</option>
+                    <option value="border-appointments">
+                      حجز مواعيد المنافذ
+                    </option>
+                  </select>
+                ) : (
+                  <span>{getServiceName(selectedRequest.service_type)}</span>
+                )}
               </div>
 
               <div>
@@ -252,8 +285,28 @@ function Requests() {
 
               <div className="request-description">
                 <strong>وصف الطلب:</strong>
-                <p>{selectedRequest.description || "لا يوجد وصف مضاف."}</p>
+
+                {isEditing ? (
+                  <textarea
+                    value={editForm.description}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        description: e.target.value,
+                      })
+                    }
+                    placeholder="اكتب وصف الطلب..."
+                    rows={4}
+                  />
+                ) : (
+                  <p>{selectedRequest.description || "لا يوجد وصف مضاف."}</p>
+                )}
               </div>
+              {isEditing && (
+                <button type="button" onClick={handleUpdate}>
+                  حفظ التعديلات
+                </button>
+              )}
             </div>
           </div>
         </div>
