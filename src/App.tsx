@@ -7,7 +7,13 @@ import Contact from "./components/sections/contact/Contact";
 import TrustedCompanies from "./components/sections/trusted-companies/TrustedCompanies";
 import Footer from "./components/layout/footer/Footer";
 import FloatingActions from "./components/layout/floating-actions/FloatingActions";
+import { Routes, Route } from "react-router-dom";
+import AdminDashboard from "./components/admin/pages/AdminDashboard";
+import AdminLogin from "./components/admin/pages/AdminLogin";
 import AnnouncementBar from "./components/layout/announcement-bar/AnnouncementBar";
+import AdminProtectedRoute from "./components/admin/components/AdminProtectedRoute";
+import AdminLayout from "./components/admin/layout/AdminLayout";
+import Requests from "./components/admin/pages/Requests";
 import { useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
 
@@ -26,45 +32,66 @@ function App() {
     };
   }, []);
   return (
-    <div className="website" dir="rtl">
-      <Header />
-      <AnnouncementBar />
-      <main>
-        {/* Page sections will be added here */}
-        <Hero />
-        <Services />
-        <WhyChooseUs />
-        <Contact />
-        <TrustedCompanies />
-      </main>
-      <Footer />
-      <FloatingActions />
-      <Toaster
-        position="top-center"
-        containerStyle={{
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-        }}
-        reverseOrder={false}
-        toastOptions={{
-          className: "custom-toast",
-          duration: 6000,
-          style: {
-            fontFamily: "IBM Plex Sans Arabic, sans-serif",
-            direction: "rtl",
-            borderRadius: "12px",
-            padding: "14px 18px",
-            fontSize: "20px",
-            width: "1000px",
-            height: "300px",
-            backgroundColor: "#61ad10",
-            color: "#fcfcfc",
-            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-          },
-        }}
-      />
-    </div>
+    <>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <div className="website" dir="rtl">
+              <Header />
+              <AnnouncementBar />
+              <main>
+                {/* Page sections will be added here */}
+                <Hero />
+                <Services />
+                <WhyChooseUs />
+                <Contact />
+                <TrustedCompanies />
+              </main>
+              <Footer />
+              <FloatingActions />
+              <Toaster
+                position="top-center"
+                containerStyle={{
+                  top: "50%",
+                  left: "50%",
+                  transform: "translate(-50%, -50%)",
+                }}
+                reverseOrder={false}
+                toastOptions={{
+                  className: "custom-toast",
+                  duration: 6000,
+                  style: {
+                    fontFamily: "IBM Plex Sans Arabic, sans-serif",
+                    direction: "rtl",
+                    borderRadius: "12px",
+                    padding: "14px 18px",
+                    fontSize: "20px",
+                    width: "1000px",
+                    height: "300px",
+                    backgroundColor: "#61ad10",
+                    color: "#fcfcfc",
+                    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+                  },
+                }}
+              />
+            </div>
+          }
+        />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <AdminProtectedRoute>
+              <AdminLayout />
+            </AdminProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="requests" element={<Requests />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 

@@ -1,0 +1,162 @@
+
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #F6F5F1;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Sidebar */
+
+.admin-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #142F43;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  flex-shrink: 0;
+}
+
+.admin-logo {
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.admin-logo h2 {
+  color: #C6A15B;
+  font-size: 23px;
+  margin: 0 0 8px;
+}
+
+.admin-logo span {
+  color: #CBD5E1;
+  font-size: 13px;
+}
+
+/* Navigation */
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+  background: rgba(198, 161, 91, 0.15);
+  color: #C6A15B;
+}
+
+.admin-nav a span {
+  font-size: 18px;
+}
+
+/* Logout */
+
+.admin-logout {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #C6A15B;
+}
+
+/* Main */
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-header {
+  height: 75px;
+  padding: 0 30px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-header h3 {
+  color: #142F43;
+  font-size: 18px;
+  margin: 0;
+}
+
+.admin-header span {
+  color: #64748B;
+  font-size: 13px;
+}
+
+.admin-content {
+  padding: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 190px;
+    padding: 25px 12px;
+  }
+
+  .admin-header {
+    padding: 0 15px;
+  }
+
+  .admin-content {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-sidebar {
+    width: 150px;
+    padding: 20px 8px;
+  }
+
+  .admin-logo h2 {
+    font-size: 18px;
+  }
+
+  .admin-nav a,
+  .admin-logout {
+    font-size: 12px;
+    padding: 11px 8px;
+    gap: 7px;
+  }
+
+  .admin-header span {
+    display: none;
+  }
+}
