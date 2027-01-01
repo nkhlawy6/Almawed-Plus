@@ -7,7 +7,7 @@ import Contact from "./components/sections/contact/Contact";
 import TrustedCompanies from "./components/sections/trusted-companies/TrustedCompanies";
 import Footer from "./components/layout/footer/Footer";
 import FloatingActions from "./components/layout/floating-actions/FloatingActions";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import AdminDashboard from "./components/admin/pages/AdminDashboard";
 import AdminLogin from "./components/admin/pages/AdminLogin";
 import AnnouncementBar from "./components/layout/announcement-bar/AnnouncementBar";
@@ -20,6 +20,19 @@ import { useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const sectionId = location.hash.replace("#", "");
+
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+        });
+      }, 100);
+    }
+  }, [location]);
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;

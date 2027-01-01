@@ -115,16 +115,9 @@ function ServiceDetails() {
 
             <p>{service.description}</p>
 
-            <a
-              href={`https://wa.me/966536609145?text=${encodeURIComponent(
-                `السلام عليكم، أرغب في طلب خدمة ${service.title}. أرجو التواصل معي لمعرفة التفاصيل.`,
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="service-details-button"
-            >
+            <Link to="/#contact" className="service-details-button">
               اطلب الخدمة الآن
-            </a>
+            </Link>
           </div>
         </div>
 
