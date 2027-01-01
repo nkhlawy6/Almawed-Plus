@@ -1,13 +1,13 @@
-
-import './ServiceCard.css'
-
+import "./ServiceCard.css";
+import { Link } from "react-router-dom";
 type ServiceCardProps = {
-  number: string
-  title: string
-  description: string
-  image: string
-  category: string
-}
+  number: string;
+  title: string;
+  description: string;
+  image: string;
+  category: string;
+  path: string;
+};
 
 function ServiceCard({
   number,
@@ -15,37 +15,30 @@ function ServiceCard({
   description,
   image,
   category,
+  path,
 }: ServiceCardProps) {
   return (
     <article className="service-card">
-
       <div className="service-card-image">
         <img src={image} alt={title} />
 
-        <span className="service-card-number">
-          {number}
-        </span>
+        <span className="service-card-number">{number}</span>
       </div>
 
       <div className="service-card-content">
-
-        <span className="service-card-category">
-          {category}
-        </span>
+        <span className="service-card-category">{category}</span>
 
         <h3>{title}</h3>
 
         <p>{description}</p>
 
-        <a href="#request" className="service-link">
+        <Link to={path} className="service-link">
           اكتشف الخدمة
           <span>←</span>
-        </a>
-
+        </Link>
       </div>
-
     </article>
-  )
+  );
 }
 
-export default ServiceCard
+export default ServiceCard;

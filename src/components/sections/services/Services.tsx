@@ -12,6 +12,7 @@ const services = [
     description:
       "إنجاز إجراءات التخليص الجمركي ومساندة عمليات الاستيراد بكل سهولة واحترافية.",
     image: image1,
+    path: "/services/customs-clearance",
   },
   {
     number: "02",
@@ -19,13 +20,15 @@ const services = [
     title: "سداد الفواتير",
     description: "خدمات سداد مختلف أنواع الفواتير لتسهيل معاملاتك.",
     image: image2,
+    path: "/services/bill-payments",
   },
   {
     number: "03",
     category: "CAR INSURANCE",
     title: "تأمين السيارات",
     description: "خيارات التأمين ضد الغير والتأمين الشامل للسيارات.",
-    image:image3,
+    image: image3,
+    path: "/services/car-insurance",
   },
   {
     number: "04",
@@ -33,6 +36,7 @@ const services = [
     title: "مواعيد المنافذ الحدودية",
     description: "المساعدة في حجز مواعيد المنافذ الحدودية السعودية.",
     image: image4,
+    path: "/services/border-appointments",
   },
 ];
 

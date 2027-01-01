@@ -15,6 +15,7 @@ import AdminProtectedRoute from "./components/admin/components/AdminProtectedRou
 import AdminLayout from "./components/admin/layout/AdminLayout";
 import Requests from "./components/admin/pages/Requests";
 import CompletedRequests from "./components/admin/pages/CompletedRequests";
+import ServiceDetails from "./components/sections/service-details/ServiceDetails";
 import { useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
 
@@ -79,6 +80,7 @@ function App() {
             </div>
           }
         />
+        <Route path="/services/:serviceId" element={<ServiceDetails />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/admin"
