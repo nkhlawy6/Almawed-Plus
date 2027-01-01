@@ -1,4 +1,3 @@
-
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { supabase } from "../../../lib/supabase";
 import "./AdminLayout.css";
@@ -16,7 +15,6 @@ function AdminLayout() {
 
   return (
     <div className="admin-layout" dir="rtl">
-
       {/* Sidebar */}
       <aside className="admin-sidebar">
         <div className="admin-logo">
@@ -34,12 +32,13 @@ function AdminLayout() {
             <span>📋</span>
             طلبات الخدمات
           </NavLink>
+          <NavLink to="/admin/completed-requests">
+            <span>✅</span>
+            الطلبات المكتملة
+          </NavLink>
         </nav>
 
-        <button
-          className="admin-logout"
-          onClick={handleLogout}
-        >
+        <button className="admin-logout" onClick={handleLogout}>
           <span>🚪</span>
           تسجيل الخروج
         </button>
@@ -56,7 +55,6 @@ function AdminLayout() {
           <Outlet />
         </main>
       </div>
-
     </div>
   );
 }

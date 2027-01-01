@@ -1,7 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { supabase } from "../../../lib/supabase";
 import toast from "react-hot-toast";
-
 import "./Requests.css";
 
 interface ServiceRequest {
@@ -10,23 +10,32 @@ interface ServiceRequest {
   customer_phone: string;
   service_type: string;
   description: string | null;
+  status: "pending" | "completed" | "rejected";
   created_at: string;
 }
 
-function Requests() {
+function Requests({
+  showCompleted = false,
+}: {
+  showCompleted?: boolean;
+}) {
   const [requests, setRequests] = useState<ServiceRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
-  const [selectedRequest, setSelectedRequest] = useState<ServiceRequest | null>(
-    null,
-  );
+  const [selectedRequest, setSelectedRequest] =
+    useState<ServiceRequest | null>(null);
+
+  const [searchTerm, setSearchTerm] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const [serviceFilter, setServiceFilter] = useState("all");
+
   const [editForm, setEditForm] = useState({
     customer_name: "",
     customer_phone: "",
     service_type: "",
     description: "",
   });
+
   useEffect(() => {
     const fetchRequests = async () => {
       const { data, error } = await supabase
@@ -81,7 +90,9 @@ function Requests() {
       return;
     }
 
-    setRequests((prev) => prev.filter((request) => request.id !== id));
+    setRequests((prev) =>
+      prev.filter((request) => request.id !== id)
+    );
 
     alert("تم حذف الطلب بنجاح.");
   };
@@ -109,14 +120,64 @@ function Requests() {
       prev.map((request) =>
         request.id === selectedRequest.id
           ? { ...request, ...editForm }
-          : request,
-      ),
+          : request
+      )
     );
 
     setSelectedRequest(null);
     setIsEditing(false);
 
     toast.success("تم تحديث الطلب بنجاح.");
+  };
+
+  const filteredRequests = requests.filter((request) => {
+    const search = searchTerm.trim().toLowerCase();
+
+    const matchesStatus = showCompleted
+      ? request.status === "completed"
+      : request.status !== "completed";
+
+    const matchesSearch =
+      request.customer_name.toLowerCase().includes(search) ||
+      request.customer_phone.includes(search) ||
+      request.id.toString().includes(search);
+
+    const matchesService =
+      serviceFilter === "all" ||
+      request.service_type === serviceFilter;
+
+    return matchesStatus && matchesSearch && matchesService;
+  });
+
+  const handleStatusChange = async (
+    status: ServiceRequest["status"]
+  ) => {
+    if (!selectedRequest) return;
+
+    const { error } = await supabase
+      .from("service_requests")
+      .update({ status })
+      .eq("id", selectedRequest.id);
+
+    if (error) {
+      console.error("Update Status Error:", error);
+      toast.error("تعذر تغيير حالة الطلب.");
+      return;
+    }
+
+    setRequests((prev) =>
+      prev.map((request) =>
+        request.id === selectedRequest.id
+          ? { ...request, status }
+          : request
+      )
+    );
+
+    setSelectedRequest((prev) =>
+      prev ? { ...prev, status } : null
+    );
+
+    toast.success("تم تحديث حالة الطلب بنجاح.");
   };
 
   if (loading) {
@@ -129,8 +190,35 @@ function Requests() {
 
   return (
     <div className="requests-page">
-      <h1>طلبات الخدمات</h1>
-      <p>إدارة ومتابعة طلبات العملاء</p>
+      <h1>
+        {showCompleted ? "الطلبات المكتملة" : "طلبات الخدمات"}
+      </h1>
+
+      <p>
+        {showCompleted
+          ? "عرض وإدارة الطلبات المكتملة"
+          : "إدارة ومتابعة طلبات العملاء"}
+      </p>
+
+      <div className="requests-search">
+        <input
+          type="text"
+          placeholder="ابحث بالاسم أو رقم الهاتف أو رقم الطلب..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+
+        <select
+          value={serviceFilter}
+          onChange={(e) => setServiceFilter(e.target.value)}
+        >
+          <option value="all">جميع الخدمات</option>
+          <option value="customs-clearance">التخليص الجمركي</option>
+          <option value="bill-payments">سداد الفواتير</option>
+          <option value="car-insurance">تأمين السيارات</option>
+          <option value="border-appointments">حجز مواعيد المنافذ</option>
+        </select>
+      </div>
 
       <div className="requests-table-wrapper">
         <table className="requests-table">
@@ -146,14 +234,15 @@ function Requests() {
           </thead>
 
           <tbody>
-            {requests.length > 0 ? (
-              requests.map((request) => (
+            {filteredRequests.length > 0 ? (
+              filteredRequests.map((request) => (
                 <tr key={request.id}>
                   <td>#{request.id}</td>
                   <td>{request.customer_name}</td>
                   <td>{request.customer_phone}</td>
                   <td>{getServiceName(request.service_type)}</td>
                   <td>{formatDate(request.created_at)}</td>
+
                   <td>
                     <div className="request-actions">
                       <button
@@ -165,6 +254,7 @@ function Requests() {
                       >
                         👁️ عرض
                       </button>
+
                       <button
                         className="edit-request-btn"
                         onClick={() => {
@@ -193,18 +283,28 @@ function Requests() {
               ))
             ) : (
               <tr>
-                <td colSpan={6}>لا توجد طلبات حتى الآن.</td>
+                <td colSpan={6}>
+                  {searchTerm || serviceFilter !== "all"
+                    ? "لا توجد نتائج مطابقة للبحث."
+                    : showCompleted
+                      ? "لا توجد طلبات مكتملة حتى الآن."
+                      : "لا توجد طلبات حتى الآن."}
+                </td>
               </tr>
             )}
           </tbody>
         </table>
       </div>
+
       {selectedRequest && (
         <div
           className="request-modal-overlay"
           onClick={() => setSelectedRequest(null)}
         >
-          <div className="request-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="request-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="request-modal-header">
               <h2>تفاصيل الطلب #{selectedRequest.id}</h2>
 
@@ -219,6 +319,7 @@ function Requests() {
             <div className="request-details">
               <div>
                 <strong>اسم العميل:</strong>
+
                 {isEditing ? (
                   <input
                     type="text"
@@ -253,6 +354,7 @@ function Requests() {
                   <span>{selectedRequest.customer_phone}</span>
                 )}
               </div>
+
               <div>
                 <strong>نوع الخدمة:</strong>
 
@@ -266,21 +368,71 @@ function Requests() {
                       })
                     }
                   >
-                    <option value="customs-clearance">التخليص الجمركي</option>
-                    <option value="bill-payments">سداد الفواتير</option>
-                    <option value="car-insurance">تأمين السيارات</option>
+                    <option value="customs-clearance">
+                      التخليص الجمركي
+                    </option>
+                    <option value="bill-payments">
+                      سداد الفواتير
+                    </option>
+                    <option value="car-insurance">
+                      تأمين السيارات
+                    </option>
                     <option value="border-appointments">
                       حجز مواعيد المنافذ
                     </option>
                   </select>
                 ) : (
-                  <span>{getServiceName(selectedRequest.service_type)}</span>
+                  <span>
+                    {getServiceName(selectedRequest.service_type)}
+                  </span>
                 )}
               </div>
 
               <div>
                 <strong>تاريخ الطلب:</strong>
                 <span>{formatDate(selectedRequest.created_at)}</span>
+              </div>
+
+              <div>
+                <strong>حالة الطلب:</strong>
+
+                <div className="status-buttons">
+                  <button
+                    type="button"
+                    className={
+                      selectedRequest.status === "pending"
+                        ? "active"
+                        : ""
+                    }
+                    onClick={() => handleStatusChange("pending")}
+                  >
+                    معلق
+                  </button>
+
+                  <button
+                    type="button"
+                    className={
+                      selectedRequest.status === "completed"
+                        ? "active"
+                        : ""
+                    }
+                    onClick={() => handleStatusChange("completed")}
+                  >
+                    مكتمل
+                  </button>
+
+                  <button
+                    type="button"
+                    className={
+                      selectedRequest.status === "rejected"
+                        ? "active"
+                        : ""
+                    }
+                    onClick={() => handleStatusChange("rejected")}
+                  >
+                    مرفوض
+                  </button>
+                </div>
               </div>
 
               <div className="request-description">
@@ -299,9 +451,13 @@ function Requests() {
                     rows={4}
                   />
                 ) : (
-                  <p>{selectedRequest.description || "لا يوجد وصف مضاف."}</p>
+                  <p>
+                    {selectedRequest.description ||
+                      "لا يوجد وصف مضاف."}
+                  </p>
                 )}
               </div>
+
               {isEditing && (
                 <button type="button" onClick={handleUpdate}>
                   حفظ التعديلات

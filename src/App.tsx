@@ -14,6 +14,7 @@ import AnnouncementBar from "./components/layout/announcement-bar/AnnouncementBa
 import AdminProtectedRoute from "./components/admin/components/AdminProtectedRoute";
 import AdminLayout from "./components/admin/layout/AdminLayout";
 import Requests from "./components/admin/pages/Requests";
+import CompletedRequests from "./components/admin/pages/CompletedRequests";
 import { useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
 
@@ -89,6 +90,7 @@ function App() {
         >
           <Route index element={<AdminDashboard />} />
           <Route path="requests" element={<Requests />} />
+          <Route path="completed-requests" element={<CompletedRequests />} />
         </Route>
       </Routes>
     </>

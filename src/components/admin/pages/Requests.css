@@ -1,26 +1,43 @@
-
 .requests-page {
   width: 100%;
 }
 
 .requests-page h1 {
-  color: #142F43;
+  color: #142f43;
   font-size: 26px;
   margin: 0 0 8px;
 }
 
 .requests-page > p {
-  color: #64748B;
+  color: #64748b;
   font-size: 14px;
   margin-bottom: 30px;
 }
-
+.requests-search input {
+  outline: none;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border: 1px solid gray;
+  background: #f8fafc;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.requests-search select {
+  outline: none;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border: 1px solid gray;
+  background: #f8fafc;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  margin-right: 10px;
+}
 .requests-table-wrapper {
   width: 100%;
   overflow-x: auto;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   box-shadow: 0 4px 15px rgba(20, 47, 67, 0.05);
 }
 
@@ -32,8 +49,8 @@
 }
 
 .requests-table th {
-  background: #142F43;
-  color: #FFFFFF;
+  background: #142f43;
+  color: #ffffff;
   padding: 17px 15px;
   font-size: 13px;
   font-weight: 600;
@@ -43,21 +60,44 @@
   padding: 16px 15px;
   color: #334155;
   font-size: 13px;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid #8aa1ce;
 }
 
 .requests-table tbody tr {
   transition: background 0.2s;
+  transition: 0.5s;
+  background-color: #dadada;
+ 
+}
+.requests-table tbody tr:hover{
+  transform: scale(1.1);
 }
 
 .requests-table tbody tr:hover {
-  background: #F8FAFC;
+  background: #f8fafc;
 }
 
 .requests-table tbody tr:last-child td {
   border-bottom: none;
 }
+.request-actions button {
+  margin: 5px;
+  padding: 5px;
+  border-radius: 5px;
+  outline: none;
+}
 
+.request-actions button:nth-child(1),
+.request-actions button:nth-child(2) {
+background-color: rgba(0, 128, 0, 0.521);
+cursor: pointer;
+transition: 0.5s;
+}
+.request-actions button:nth-child(1):hover,
+.request-actions button:nth-child(2):hover {
+background-color: rgba(0, 128, 0, 0.788);
+transform: scale(1.1);
+}
 @media (max-width: 768px) {
   .requests-page h1 {
     font-size: 22px;
@@ -70,10 +110,9 @@
   }
 }
 
-
 .delete-request-btn {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: #fee2e2;
+  color: #dc2626;
   border: none;
   padding: 8px 14px;
   border-radius: 7px;
@@ -85,115 +124,305 @@
 }
 
 .delete-request-btn:hover {
-  background: #DC2626;
-  color: #FFFFFF;
+  background: #dc2626;
+  color: #ffffff;
 }
+
+/* Request Modal */
+
 
 /* Request Modal */
 
 .request-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(10, 25, 40, 0.72);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   z-index: 1000;
+  animation: overlayFade 0.25s ease;
 }
 
 .request-modal {
   width: 100%;
-  max-width: 550px;
-  background: #FFFFFF;
-  border-radius: 14px;
-  padding: 25px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-  animation: modalFadeIn 0.25s ease;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  animation: modalFadeIn 0.3s ease;
 }
+
+/* Header */
 
 .request-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #E5E7EB;
-  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8edf2;
+  margin-bottom: 22px;
 }
 
 .request-modal-header h2 {
-  color: #142F43;
-  font-size: 20px;
+  color: #142f43;
+  font-size: 21px;
+  font-weight: 700;
   margin: 0;
 }
 
 .close-request-modal {
-  width: 35px;
-  height: 35px;
+  width: 38px;
+  height: 38px;
   border: none;
-  border-radius: 8px;
-  background: #F1F5F9;
-  color: #64748B;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #64748b;
   font-size: 25px;
   cursor: pointer;
+  transition: 0.25s;
 }
 
-.request-details > div {
+.close-request-modal:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  transform: rotate(90deg);
+}
+
+/* Request Details */
+
+.request-details > div:not(.request-description) {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding: 13px 0;
-  border-bottom: 1px solid #F1F5F9;
+  padding: 15px 16px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 11px;
+  transition: 0.25s;
+}
+
+.request-details > div:not(.request-description):hover {
+  border-color: #d8c18f;
+  background: #fffdf8;
 }
 
 .request-details strong {
-  color: #142F43;
+  color: #142f43;
   font-size: 14px;
+  font-weight: 700;
 }
 
 .request-details span {
-  color: #64748B;
+  color: #475569;
   font-size: 14px;
+  text-align: left;
 }
+
+.request-details input,
+.request-details select,
+.request-details textarea {
+  width: 65%;
+  padding: 11px 12px;
+  border: 1px solid #dbe2e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.request-details input:focus,
+.request-details select:focus,
+.request-details textarea:focus {
+  border-color: #c6a15b;
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.12);
+}
+
+/* Status */
+
+.status-buttons {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+.status-buttons button {
+  flex: 1;
+  min-width: 85px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.status-buttons button:nth-child(1) {
+  background: #fff4d6;
+  color: #a16207;
+  border-color: #f5df9d;
+}
+
+.status-buttons button:nth-child(1):hover,
+.status-buttons button:nth-child(1).active {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+
+.status-buttons button:nth-child(2) {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+.status-buttons button:nth-child(2):hover,
+.status-buttons button:nth-child(2).active {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+.status-buttons button:nth-child(3) {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.status-buttons button:nth-child(3):hover,
+.status-buttons button:nth-child(3).active {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* Description */
 
 .request-details .request-description {
   display: block;
+  padding: 16px;
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 11px;
 }
 
 .request-description p {
-  background: #F8FAFC;
+  background: #ffffff;
   color: #475569;
-  padding: 14px;
-  border-radius: 8px;
-  line-height: 1.7;
+  padding: 15px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  line-height: 1.9;
   margin-top: 12px;
   font-size: 14px;
+  min-height: 45px;
 }
+
+.request-description textarea {
+  width: 100%;
+  margin-top: 12px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* Save Button */
+
+.request-details > button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #142f43;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.request-details > button:hover {
+  background: #c6a15b;
+  color: #142f43;
+}
+
+/* Animations */
 
 @keyframes modalFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(15px) scale(0.98);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-@media (max-width: 480px) {
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .request-modal-overlay {
+    padding: 12px;
+  }
+
   .request-modal {
-    padding: 18px;
+    padding: 20px 16px;
+    max-height: 92vh;
+    border-radius: 15px;
   }
 
   .request-modal-header h2 {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .request-details > div:not(.request-description) {
+    align-items: flex-start;
     flex-direction: column;
-    gap: 6px;
+    gap: 10px;
+  }
+
+  .request-details input,
+  .request-details select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .status-buttons {
+    width: 100%;
+  }
+
+  .status-buttons button {
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 12px;
   }
 }
